@@ -1,5 +1,7 @@
 import tkinter as tk
 import datetime
+from tkinter import messagebox
+
 
 WORK_MINUTES = 25
 BREAK_MINUTES = 5
@@ -192,6 +194,8 @@ def toggle_start():
 
 def reset():
     global is_running, is_work_mode, remaining_seconds, timer_id
+    if not messagebox.askyesno("確認", "本当にリセットしますか？"):
+        return
     if timer_id:
         root.after_cancel(timer_id)
     is_running = False
